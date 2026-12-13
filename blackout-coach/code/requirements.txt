@@ -1,0 +1,8 @@
+# versions from the environment used for the reported runs
+torch==2.8.0
+torchvision==0.23.0
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.6.1
+matplotlib==3.9.4
+pillow==11.3.0
