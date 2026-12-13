@@ -1,5 +1,5 @@
 import os, sys
-sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", _d) for _d in ("features", "train", "eval", "rf_occlusion", "demo")]
+sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", _d) for _d in ("features", "train", "eval", "rf_occlusion", "demo", "figures")]
 import argparse, json, os, sys, time
 sys.dont_write_bytecode = True
 os.environ.setdefault("CUDA_DEVICE_ORDER", "PCI_BUS_ID")

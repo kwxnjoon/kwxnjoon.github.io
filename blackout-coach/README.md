@@ -21,7 +21,7 @@ The page replays recorded MM-Fi clips and runs the fusion network in the browser
 - Pick a clip and a camera condition (clean, legs hidden, dark).
 - Hold on the camera view to cover it and watch the camera-only pose fall apart while the fused pose holds.
 - Turn on the router to switch to the radar-centered model when the camera confidence drops.
-- The page checks its own output against the saved PyTorch output when it loads (shown in the About panel).
+- The page checks its own output against the saved PyTorch output when it loads.
 
 The radar branch output is precomputed per clip. Nothing is sensed live from your device.
 To run it locally, serve the folder (`python -m http.server`) and open `index.html`.
@@ -50,11 +50,21 @@ Per-repetition knee range error in degrees (`t2_rep.csv`):
 | Dark | 36.1 | 17.1 | 15.9 (-55.8%) | 12.9 (-64.3%) |
 | Blackout 75% | 31.0 | 17.1 | 13.9 (-55.3%) | 11.9 (-61.6%) |
 
+Radar-side failures for new people, clean camera, MPJPE in mm. RF-aug is trained with radar deletion, drops and clutter.
+
+| Radar condition | Camera only | Radar only | Ours | Ours RF-aug |
+|---|---|---|---|---|
+| None | 46.7 | 60.8 | 46.0 (-1.7%) | 45.7 (-2.2%) |
+| Cover 4 dB (close to a real cover) | 46.7 | 80.7 | 46.6 (-0.4%) | 45.8 (-1.9%) |
+| Missing on all steps | 46.7 | 146.5 | 55.1 (+17.9%) | 46.7 (0.0%) |
+| Clutter points added | 46.7 | 143.1 | 51.2 (+9.6%) | 46.2 (-1.1%) |
+| Camera and radar both blocked | 113.6 | 146.5 | 140.8 (+23.9%) | 113.7 (+0.1%) |
+
 Failure cases:
 
 ![Failure cases](assets/fig3_failure_cases.png)
 
-Radar point density differs between rooms, which is one reason the new-room split is harder:
+People stand at a different place relative to the radar in room E04, which is one reason the new-room split is harder:
 
 ![Radar density per room](assets/fig7_room_radar_density.png)
 
@@ -65,9 +75,9 @@ code/
   features/       2D keypoint extraction, radar and WiFi feature caches, person-centered radar
   train/          gated fusion training (step3, step4, step9 scale-up, step10 centered, step11 causal)
   eval/           per-repetition coaching metrics, bootstrap intervals, router and final system evaluation
-  rf_occlusion/   radar occlusion variants, evaluation, augmentation training
+  rf_occlusion/   radar-side failures (covers, drops, clutter, mounting offsets), RF-aug training, gate AUROC
   demo/           export of model weights and clips for the web page, page builder
-  new_experiments/
+  figures/        report figures
 ```
 
 Setup:
@@ -86,6 +96,9 @@ Rough order:
 3. `code/train/step9_scaleup_crossenv.py` and `code/train/step10_centered.py` train the fusion models.
 4. `code/eval/step13_extra_eval.py` and `code/eval/step14_final_system.py` produce the main numbers.
 5. `code/rf_occlusion/e8a_build_rf_variants.py`, `e8b_eval_rf_occlusion.py`, `e8c_train_rf_aug.py` run the radar occlusion study.
+6. `code/rf_occlusion/e10a_build_variants.py`, `e10b_eval.py` and `e11_train_rf_aug.py` test radar covers matched to real
+   materials and mounting offsets. `code/eval/e12c_privacy_probe.py`, `e12d_radar_rep_count.py` and `e14_tempo_accel.py`
+   cover privacy, radar repetition counting, tempo and joint acceleration error.
 
 Scripts import each other through the `code/` subfolders, so run them from anywhere with
 `python code/<folder>/<script>.py`. Model checkpoints and caches are not included.

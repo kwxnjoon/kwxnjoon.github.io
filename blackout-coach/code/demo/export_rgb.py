@@ -1,5 +1,5 @@
 import os, sys
-sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", _d) for _d in ("features", "train", "eval", "rf_occlusion", "demo")]
+sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", _d) for _d in ("features", "train", "eval", "rf_occlusion", "demo", "figures")]
 import io, json, os, zipfile
 from multiprocessing import Pool
 import numpy as np
