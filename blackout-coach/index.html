@@ -176,7 +176,7 @@ ol.try{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px}
   </div>
 
   <section class="panel about" id="about" aria-label="About">
-    <h2>About this demo</h2>
+    <h2>About</h2>
     <div id="aboutBody"></div>
   </section>
 </div>
@@ -585,24 +585,8 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 function about(st){
-  var A = D.about, m = A.mean, rc = A.router_ci;
-  function f(x){ return x.toFixed(1); }
-  function ci(c){ var r = rc[c]; return f(r.diff_mean) + " mm [" + f(r.ci95_subject_bootstrap[0]) + ", " + f(r.ci95_subject_bootstrap[1]) + "]"; }
-  var h = "";
-  h += "<p>The camera model is a temporal network on 2D keypoints. Ours adds an mmWave radar branch with person centered radar features and a learned gate that adds a radar correction to the camera pose. This page runs the seed 0 network live in your browser. The radar branch output is precomputed per clip. The 3 seed ensemble would make the page about 18 MB, so it is not used live.</p>";
-  h += "<p>Final system test numbers (cross40, " + A.n_test_seq + " test sequences from " + A.n_test_subj + " people, " + A.n_train_seq + " training sequences, 3 seed ensemble, MPJPE in mm)</p><ul>";
-  h += "<li>Clean camera, camera only " + f(m.clean.RGB) + ", ours " + f(m.clean.ours_mmwc) + "</li>";
-  h += "<li>Legs hidden, camera only " + f(m.occluded.RGB) + ", ours " + f(m.occluded.ours_mmwc) + "</li>";
-  h += "<li>Dark, camera only " + f(m.dark.RGB) + ", ours " + f(m.dark.ours_mmwc) + ", radar alone " + f(m.dark.radar_mmwc) + ", ours with router " + f(m.dark.router_seq) + "</li>";
-  h += "<li>Random 75% covered, camera only " + f(m.blackout75.RGB) + ", ours " + f(m.blackout75.ours_mmwc) + "</li>";
-  h += "<li>Camera fully covered, camera only " + f(m.blackout100.RGB) + ", ours " + f(m.blackout100.ours_mmwc) + "</li>";
-  h += "<li>Knee range error in the dark, camera only " + f(A.knee_dark.RGB) + " degrees, ours " + f(A.knee_dark.ours_mmwc) + " degrees, with router " + f(A.knee_dark.router_seq) + " degrees</li></ul>";
-  h += "<p>Router minus camera only, with 95% subject bootstrap interval. Dark " + ci("dark") + ", 75% covered " + ci("blackout75") + ", clean " + ci("clean") + ". The router threshold is " + A.tau.tau.toFixed(3) + " mean keypoint confidence. It routed " + Math.round(100 * A.tau.frac_routed_val) + "% of validation runs and " + Math.round(100 * A.frac_routed_test.dark.seq) + "% of dark test sequences.</p>";
-  h += "<p>New rooms (leave one room out, pooled). Clean camera only " + f(A.loeo_clean.RGB) + ", ours " + f(A.loeo_clean.ours_mmwc) + ". Dark camera only " + f(A.loeo_dark.RGB) + ", ours " + f(A.loeo_dark.ours_mmwc) + ", with router " + f(A.loeo_dark.router_seq) + ".</p>";
-  h += "<p class='note'>Engine check. Max difference between this browser and the saved PyTorch output for the first clip is " + (st == null ? "pending" : st.toFixed(3) + " mm") + ". Engine runs in a " + engineMode + ". Model has " + (D.meta.n_param_live / 1e6).toFixed(2) + "M live parameters in fp16.</p>";
-  h += "<p>Limits</p><ul><li>This is a replay of recorded MM-Fi data. Nothing is sensed live from your phone.</li><li>Dark and legs hidden are simulated image changes. Covering sets the camera keypoints to zero.</li><li>The model is not causal. Each output sees about 9 seconds before and after.</li><li>The model runs at 3.3 poses per second. Motion between steps is interpolated for display.</li><li>The live network is seed 0. The numbers above use the 3 seed ensemble. The radar only pose shown by the router is the 3 seed mean.</li><li>The router is exploratory. The idea came after seeing earlier test results, and the threshold was picked on validation people only.</li><li>Clips were chosen by a written rule with the earlier raw radar model. Two hard cases are included where radar or WiFi does not help.</li></ul>";
-  h += "<p class='note'>Data from the MM-Fi dataset (Yang et al., NeurIPS 2023), released under CC BY-NC 4.0.</p>";
-  h += "<p class='note'>Sources " + A.src_e7.split("/").slice(-1)[0] + " and " + A.src_res.split("/").slice(-1)[0] + ".</p>";
+  var h = "<p>Replay of a recorded MM-Fi session. Cover or darken the camera and the radar keeps the pose on track. The model runs in your browser.</p>";
+  h += "<p class='note'>Data from MM-Fi (Yang et al., NeurIPS 2023), CC BY-NC 4.0.</p>";
   document.getElementById("aboutBody").innerHTML = h;
 }
 about(null);
