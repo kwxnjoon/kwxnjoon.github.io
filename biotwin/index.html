@@ -61,12 +61,12 @@ svg.spark{width:100%;height:64px;display:block}
 </div>
 
 <script>
-const D = {"video": "my_twin_stream.mp4"};
+const D = {"video": "my_twin_stream.mp4?v=20261222"};
 document.getElementById('vid').src = D.video;
 const ROWS = [
-  {n:'Face',s:'stage 1',m:'ArcFace (insightface buffalo_l)',d:'My walk-in video',t:'Face template from aligned face crops. SMPL-X head shape from MICA. Eyes located for the iris camera.',c:D.face,g:'genuine',i:'impostor',low:false,u:'cosine',ok:true},
-  {n:'Body',s:'stage 2',m:'HSMR, image to SKEL (CVPR 2025)',d:'My full-body photos',t:'SKEL body shape coefficients. SMPL-X body shape from GVHMR.',c:D.body,g:'genuine',i:'impostor',low:true,u:'β distance',ok:true},
-  {n:'Fingerprint',s:'stage 3',m:'fingerflow MinutiaeNet + CoreNet',d:'Stand-in: FVC2002 DB1_B',t:'Fingerprint templates with minutiae and core.',c:D.finger,g:'genuine',i:'impostor',low:false,u:'match score',ok:true},
+  {n:'Face',s:'stage 1',m:'KP-RPE (AdaFace ViT-B, CVPR 2024)',d:'My walk-in video',t:'Face template, mean KP-RPE embedding. SMPL-X head shape from MICA. First SMPL-X body shape from GVHMR. Eyes located for the iris camera.',c:D.face,g:'genuine',i:'impostor',low:false,u:'cosine',ok:true},
+  {n:'Body',s:'stage 2',m:'HSMR (CVPR 2025), converted to SMPL-X',d:'My full-body photos',t:'SMPL-X body shape, running mean of the video estimate and 12 photo estimates.',c:D.body,g:'genuine',i:'impostor',low:true,u:'β distance',ok:true},
+  {n:'Fingerprint',s:'stage 3',m:'AFR-Net (T-BIOM 2024, JIPNet reimplementation)',d:'Stand-in: FVC2002 DB1_B',t:'Fingerprint template, mean AFR-Net embedding.',c:D.finger,g:'genuine',i:'impostor',low:false,u:'match score',ok:true},
   {n:'Iris',s:'stage 4',m:'open-iris (Worldcoin)',d:'Stand-in: CASIA-Iris',t:'Iris code, majority vote over images.',c:D.iris,g:'genuine_hd',i:'impostor_hd',low:true,u:'Hamming distance',ok:true},
   {n:'Voice',s:'stage 5',m:'ECAPA-TDNN (speechbrain)',d:'Stand-in: Zeroth-Korean speaker',t:'Voice template, mean ECAPA embedding.',c:D.voice,g:'genuine',i:'impostor',low:false,u:'cosine',ok:true},
 ];
